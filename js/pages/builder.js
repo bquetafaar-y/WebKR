@@ -501,7 +501,7 @@
   function renderCompleteness() {
     const { score, hints } = calculateCompleteness(state);
     dom.completenessValue.textContent = `${score}%`;
-    dom.completenessBar.setAttribute('aria-valuenow', String(score));
+    dom.completenessBar.value = score;
     dom.completenessFill.style.width = `${score}%`;
 
     const items = hints.length ? hints : ['Чудово! Профіль заповнено повністю.'];
@@ -1019,7 +1019,13 @@
     // Подія input спрацьовує для всіх типів полів: тексту, select, радіокнопок, чекбоксів і вибору кольору.
     dom.form.addEventListener('input', handleInput);
     dom.form.addEventListener('focusout', handleBlur);
-    dom.form.addEventListener('submit', (event) => event.preventDefault());
+    // Кнопка «Зберегти чернетку» (і Enter у текстовому полі) зберігає чернетку негайно.
+    dom.form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      global.clearTimeout(saveTimer);
+      saveState();
+      ui.toast('Чернетку збережено.');
+    });
     dom.form.addEventListener('click', handleListClick);
 
     global.MDP.forms.attachPhonePrefix(document.getElementById('f-phone'));

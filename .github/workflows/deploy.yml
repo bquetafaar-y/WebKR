@@ -16,13 +16,13 @@ jobs:
     steps:
       # 1. Отримання коду з GitHub
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       # 2. Node.js 20
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
 
       # 3. Встановлення залежностей розробки (Tailwind CLI, html-validate)
       - name: Install dev dependencies
@@ -70,12 +70,24 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
+
+      # Зрозуміла помилка, якщо секрети Vercel ще не додані в Settings → Secrets → Actions
+      - name: Check Vercel secrets
+        run: |
+          missing=""
+          [ -n "$VERCEL_TOKEN" ] || missing="$missing VERCEL_TOKEN"
+          [ -n "$VERCEL_ORG_ID" ] || missing="$missing VERCEL_ORG_ID"
+          [ -n "$VERCEL_PROJECT_ID" ] || missing="$missing VERCEL_PROJECT_ID"
+          if [ -n "$missing" ]; then
+            echo "::error::Не задано секрети репозиторію:$missing. Додайте їх у Settings → Secrets and variables → Actions."
+            exit 1
+          fi
 
       - name: Build Tailwind CSS
         run: npx --yes tailwindcss@3.4.17 -c tailwind.config.cjs -i ./css/tailwind.input.css -o ./css/tailwind.css --minify

@@ -242,6 +242,10 @@
             </div>
             <div id="achievements-list" class="space-y-4"></div>
           </div>
+
+          <div class="mt-6 border-t border-slate-200 pt-4 dark:border-slate-800">
+            <button type="submit" class="btn-primary w-full">Зберегти чернетку</button>
+          </div>
         </form>
 
         <section class="min-w-0 lg:sticky lg:top-20 lg:self-start" aria-labelledby="preview-title">
@@ -260,7 +264,8 @@
                 <span id="completeness-label" class="font-medium">Заповненість профілю</span>
                 <span id="completeness-value" class="font-bold text-brand-700 dark:text-brand-300">0%</span>
               </div>
-              <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar" aria-labelledby="completeness-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="completeness-bar">
+              <progress id="completeness-bar" class="sr-only" max="100" value="0" aria-labelledby="completeness-label"></progress>
+              <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" aria-hidden="true">
                 <div class="h-full w-0 rounded-full bg-gradient-to-r from-brand-500 to-emerald-500 transition-all duration-500" id="completeness-fill"></div>
               </div>
               <details class="mt-2 text-sm">

@@ -201,8 +201,23 @@
     width: auto !important;
   }
 
+  /* Область дотику кожної крапки — 24×24 px (вимога Lighthouse / WCAG 2.5.8), видима крапка — 10 px. */
   .slider-pagination .swiper-pagination-bullet {
-    @apply h-2.5 w-2.5 bg-brand-600 dark:bg-brand-300;
+    @apply relative text-brand-600 dark:text-brand-300;
+    width: 24px !important;
+    height: 24px !important;
+    margin: 0 2px !important;
+    background: transparent !important;
+    opacity: 1 !important;
+  }
+
+  .slider-pagination .swiper-pagination-bullet::after {
+    content: '';
+    @apply absolute inset-[7px] rounded-full bg-current opacity-30 transition-opacity;
+  }
+
+  .slider-pagination .swiper-pagination-bullet-active::after {
+    @apply opacity-100;
   }
 
   /* ---------- Сповіщення та анімації ---------- */

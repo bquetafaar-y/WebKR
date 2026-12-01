@@ -126,7 +126,7 @@
 
   function renderReviews(testimonials) {
     reviewsList.replaceChildren(...testimonials.map((item, index) => {
-      const slide = el('li', 'swiper-slide !h-auto');
+      const slide = el('div', 'swiper-slide !h-auto');
       const card = el('figure', 'card flex h-full flex-col gap-4');
       const quote = el('blockquote', 'flex-1 leading-7', `«${item.text}»`);
 

@@ -1,0 +1,11 @@
+node_modules
+tests
+docs
+bin
+.github
+package.json
+package-lock.json
+tailwind.config.cjs
+css/tailwind.input.css
+.htmlvalidaterc.json
+scripts

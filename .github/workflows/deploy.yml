@@ -1,0 +1,93 @@
+name: Test and Deploy to Vercel
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Build CSS, tests, HTML validation
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Отримання коду з GitHub
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Node.js 20
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 3. Встановлення залежностей розробки (Tailwind CLI, html-validate)
+      - name: Install dev dependencies
+        run: npm install --no-audit --no-fund
+
+      # 4. Перевірка наявності ключових файлів
+      - name: Check project files
+        run: |
+          for file in index.html builder.html about.html contact.html data/data.json data/data.js js/core/portfolio-styles.js; do
+            test -f "$file" || { echo "Missing $file"; exit 1; }
+          done
+
+      # 5. Збирання Tailwind CSS і перевірка, що закомічений файл актуальний
+      - name: Build Tailwind CSS
+        run: |
+          npm run build:css
+          git diff --exit-code --stat css/tailwind.css || echo "::warning::css/tailwind.css відрізняється від згенерованого — виконайте npm run build:css локально"
+
+      # 6. Резервна копія даних (data.js) має збігатися з data.json
+      - name: Sync fallback data
+        run: |
+          npm run build:data
+          git diff --exit-code --stat data/data.js || echo "::warning::data/data.js застарів — виконайте npm run build:data локально"
+
+      # 7. Модульні тести бізнес-логіки
+      - name: Unit tests
+        run: npm test
+
+      # 8. Валідація HTML
+      - name: Validate HTML
+        run: npm run validate:html
+
+      # 9. Перевірка коректності JSON
+      - name: Validate JSON data
+        run: node -e "JSON.parse(require('fs').readFileSync('data/data.json','utf8')); console.log('data.json OK')"
+
+  deploy:
+    name: Deploy to Vercel
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build Tailwind CSS
+        run: npx --yes tailwindcss@3.4.17 -c tailwind.config.cjs -i ./css/tailwind.input.css -o ./css/tailwind.css --minify
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Pull Vercel Environment
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build Project
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy to Vercel
+        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"

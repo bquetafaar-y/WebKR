@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Про сервіс — MyFolio</title>
+  <meta name="description" content="Про сервіс MyFolio: чому користувачі обирають конструктор, план розвитку, політика конфіденційності та відповіді на часті запитання.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="canonical" href="https://myfolio-portfolio.vercel.app/about.html">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="MyFolio">
+  <meta property="og:title" content="Про сервіс — MyFolio">
+  <meta property="og:description" content="Про сервіс MyFolio: чому користувачі обирають конструктор, план розвитку, політика конфіденційності та відповіді на часті запитання.">
+  <meta property="og:url" content="https://myfolio-portfolio.vercel.app/about.html">
+  <meta property="og:image" content="https://myfolio-portfolio.vercel.app/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyFolio — конструктор портфоліо">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Про сервіс — MyFolio">
+  <meta name="twitter:description" content="Про сервіс MyFolio: чому користувачі обирають конструктор, план розвитку, політика конфіденційності та відповіді на часті запитання.">
+  <meta name="twitter:image" content="https://myfolio-portfolio.vercel.app/assets/images/og-image.png">
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="flex min-h-screen flex-col" data-page="about">
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+    <div class="container-page flex h-16 items-center justify-between gap-4">
+      <a class="flex shrink-0 items-center gap-2.5 rounded-lg" href="index.html" aria-label="MyFolio — на головну">
+        <img src="assets/icons/logo.svg" width="36" height="36" alt="">
+        <span class="flex flex-col leading-none">
+          <span class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">MyFolio</span>
+          <span class="hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:block">твій цифровий профіль</span>
+        </span>
+      </a>
+      <nav class="hidden md:block" aria-label="Головна навігація">
+        <ul class="flex items-center gap-1">
+          <li><a class="nav-link" data-nav="home" href="index.html">Головна</a></li>
+          <li><a class="nav-link" data-nav="about" href="about.html">Про сервіс</a></li>
+          <li><a class="nav-link" data-nav="contact" href="contact.html">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-1">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему">
+          <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+          <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path></svg>
+        </button>
+        <a class="btn-primary ml-1 hidden lg:inline-flex" href="builder.html">Створити портфоліо</a>
+        <button type="button" class="icon-btn md:hidden" data-menu-button aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Відкрити меню</span>
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950 md:hidden" aria-label="Мобільна навігація">
+      <ul class="flex flex-col gap-1">
+        <li><a class="nav-link block" data-nav="home" href="index.html">Головна</a></li>
+        <li><a class="nav-link block" data-nav="about" href="about.html">Про сервіс</a></li>
+        <li><a class="nav-link block" data-nav="contact" href="contact.html">Контакти</a></li>
+        <li class="pt-2"><a class="btn-primary w-full" href="builder.html">Створити портфоліо</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="flex-1">
+    <section class="hero-bg" aria-labelledby="page-title">
+      <div class="container-page grid items-center gap-10 py-14 lg:grid-cols-[1.2fr_0.8fr]">
+        <div>
+          <p class="eyebrow">Про MyFolio</p>
+          <h1 id="page-title" class="mt-2 text-3xl font-extrabold tracking-tight md:text-5xl">Портфоліо має бути простим у створенні</h1>
+          <p class="muted mt-5 max-w-2xl text-lg leading-8">Рекрутер переглядає резюме менш ніж за хвилину. Портфоліо з чіткою структурою — навички, проєкти, досягнення — допомагає за цей час показати головне. MyFolio прибирає все зайве: без хостингу, верстки й реєстрації.</p>
+        </div>
+        <dl class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col rounded-2xl bg-white/80 p-5 shadow-sm dark:bg-slate-900/80"><dt class="muted order-2 text-sm">хвилин на перше портфоліо</dt><dd class="text-3xl font-extrabold text-brand-700 dark:text-brand-300"><span data-count-to="10">10</span></dd></div>
+          <div class="flex flex-col rounded-2xl bg-white/80 p-5 shadow-sm dark:bg-slate-900/80"><dt class="muted order-2 text-sm">шаблони й 7 палітр</dt><dd class="text-3xl font-extrabold text-brand-700 dark:text-brand-300"><span data-count-to="4">4</span></dd></div>
+          <div class="flex flex-col rounded-2xl bg-white/80 p-5 shadow-sm dark:bg-slate-900/80"><dt class="muted order-2 text-sm">формати експорту</dt><dd class="text-3xl font-extrabold text-brand-700 dark:text-brand-300"><span data-count-to="3">3</span></dd></div>
+          <div class="flex flex-col rounded-2xl bg-white/80 p-5 shadow-sm dark:bg-slate-900/80"><dt class="muted order-2 text-sm">реєстрацій потрібно</dt><dd class="text-3xl font-extrabold text-brand-700 dark:text-brand-300">0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="bg-white py-14 dark:bg-slate-900/40" aria-labelledby="why-title">
+      <div class="container-page">
+        <p class="eyebrow">Переваги</p>
+        <h2 id="why-title" class="section-title mt-2">Чому обирають MyFolio</h2>
+        <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="card" data-reveal>
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"></path><path stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"></path></svg></span>
+            <h3 class="mt-4 text-lg font-semibold">Приватність за замовчуванням</h3>
+            <p class="muted mt-2 text-sm leading-6">Портфоліо зберігається на вашому пристрої. Ми не просимо акаунт і не продаємо дані.</p>
+          </li>
+          <li class="card" data-reveal>
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"></path></svg></span>
+            <h3 class="mt-4 text-lg font-semibold">Перенесення за 10 секунд</h3>
+            <p class="muted mt-2 text-sm leading-6">Експортуйте JSON і відкрийте його на будь-якому іншому комп’ютері — з фото, кольорами й усіма блоками.</p>
+          </li>
+          <li class="card" data-reveal>
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"></path></svg></span>
+            <h3 class="mt-4 text-lg font-semibold">Доступність і безпека</h3>
+            <p class="muted mt-2 text-sm leading-6">Перевірка контрасту за WCAG, безпечні посилання та текст, який неможливо перетворити на шкідливий код.</p>
+          </li>
+          <li class="card" data-reveal>
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"></path></svg></span>
+            <h3 class="mt-4 text-lg font-semibold">Публікуйте де завгодно</h3>
+            <p class="muted mt-2 text-sm leading-6">Один HTML-файл без залежностей: GitHub Pages, Netlify, Vercel або вкладення до листа.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container-page py-14" aria-labelledby="roadmap-title">
+        <p class="eyebrow">Розвиток</p>
+        <h2 id="roadmap-title" class="section-title mt-2">Що вже є і що буде далі</h2>
+        <p class="muted mt-3 max-w-2xl">Ми регулярно оновлюємо сервіс за відгуками користувачів. Ось наш план на найближчі пів року.</p>
+      <ol class="mt-10 grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="relative flex flex-col border-t-2 border-slate-300 dark:border-slate-700 sm:pr-6" data-reveal>
+            <span class="absolute -top-[9px] left-0 flex h-4 w-4 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20" aria-hidden="true"></span>
+            <div class="card mt-6 flex-1 p-5">
+              <p class="text-sm font-semibold text-brand-700 dark:text-brand-300">Грудень 2026</p>
+              <p class="mt-1 inline-flex rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">Вже доступно</p>
+              <h3 class="mt-3 text-lg font-semibold">Запуск MyFolio</h3>
+              <p class="muted mt-1 text-sm leading-6">Чотири шаблони, сім палітр, експорт HTML, PDF і JSON.</p>
+            </div>
+          </li>
+          <li class="relative flex flex-col border-t-2 border-slate-300 dark:border-slate-700 sm:pr-6" data-reveal>
+            <span class="absolute -top-[9px] left-0 flex h-4 w-4 rounded-full border-2 border-brand-500 bg-white dark:bg-slate-950" aria-hidden="true"></span>
+            <div class="card mt-6 flex-1 p-5">
+              <p class="text-sm font-semibold text-brand-700 dark:text-brand-300">Лютий 2027</p>
+              <p class="mt-1 inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Заплановано</p>
+              <h3 class="mt-3 text-lg font-semibold">Нові шаблони</h3>
+              <p class="muted mt-1 text-sm leading-6">Шаблони для дизайнерів і науковців, галерея зображень у проєктах.</p>
+            </div>
+          </li>
+          <li class="relative flex flex-col border-t-2 border-slate-300 dark:border-slate-700 sm:pr-6" data-reveal>
+            <span class="absolute -top-[9px] left-0 flex h-4 w-4 rounded-full border-2 border-brand-500 bg-white dark:bg-slate-950" aria-hidden="true"></span>
+            <div class="card mt-6 flex-1 p-5">
+              <p class="text-sm font-semibold text-brand-700 dark:text-brand-300">Квітень 2027</p>
+              <p class="mt-1 inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Заплановано</p>
+              <h3 class="mt-3 text-lg font-semibold">Особистий кабінет</h3>
+              <p class="muted mt-1 text-sm leading-6">Синхронізація портфоліо між пристроями та історія версій.</p>
+            </div>
+          </li>
+          <li class="relative flex flex-col border-t-2 border-slate-300 dark:border-slate-700 sm:pr-6" data-reveal>
+            <span class="absolute -top-[9px] left-0 flex h-4 w-4 rounded-full border-2 border-brand-500 bg-white dark:bg-slate-950" aria-hidden="true"></span>
+            <div class="card mt-6 flex-1 p-5">
+              <p class="text-sm font-semibold text-brand-700 dark:text-brand-300">Червень 2027</p>
+              <p class="mt-1 inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">Заплановано</p>
+              <h3 class="mt-3 text-lg font-semibold">Публікація в один клік</h3>
+              <p class="muted mt-1 text-sm leading-6">Власна адреса вигляду myfolio.ua/ваше-ім’я та статистика переглядів.</p>
+            </div>
+          </li>
+      </ol>
+    </section>
+
+    <section id="privacy" class="scroll-mt-20 bg-white py-14 dark:bg-slate-900/40" aria-labelledby="privacy-title">
+      <div class="container-page max-w-4xl">
+        <p class="eyebrow">Конфіденційність</p>
+        <h2 id="privacy-title" class="section-title mt-2">Політика конфіденційності</h2>
+        <div class="muted mt-6 space-y-4 leading-7">
+          <p><strong class="text-slate-900 dark:text-white">Що ми зберігаємо.</strong> Чернетка портфоліо, обрана тема та історія ваших звернень зберігаються у сховищі вашого браузера (localStorage) і не передаються стороннім сервісам.</p>
+          <p><strong class="text-slate-900 dark:text-white">Звернення та підписка.</strong> Ім’я, e-mail і телефон із форм використовуються лише для відповіді на ваше звернення або надсилання добірки порад. Ви можете відписатися в будь-який момент.</p>
+          <p><strong class="text-slate-900 dark:text-white">Аналітика.</strong> Ми рахуємо знеособлену кількість відвідувань сторінок, щоб покращувати сервіс. Cookie для реклами не використовуються.</p>
+          <p><strong class="text-slate-900 dark:text-white">Ваш контроль.</strong> Очистіть дані сайту в налаштуваннях браузера або натисніть «Почати з нуля» в конструкторі — і чернетку буде видалено.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="container-page scroll-mt-20 py-14" aria-labelledby="faq-title">
+        <p class="eyebrow">Питання</p>
+        <h2 id="faq-title" class="section-title mt-2">Часті запитання</h2>
+      <div id="faq-list" class="mt-8 space-y-3" aria-busy="true">
+        <p class="muted">Завантаження запитань…</p>
+      </div>
+      <p class="muted mt-8">Не знайшли відповіді? <a class="font-semibold text-brand-700 underline underline-offset-4 dark:text-brand-300" href="contact.html">Напишіть нам</a> — відповімо протягом робочого дня.</p>
+    </section>
+  </main>
+
+  <footer class="mt-auto bg-slate-900 text-slate-300 dark:border-t dark:border-slate-800 dark:bg-black">
+    <div class="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.8fr_1.4fr]">
+      <div>
+        <p class="flex items-center gap-2.5 text-xl font-extrabold text-white">
+          <img src="assets/icons/logo.svg" width="32" height="32" alt="">
+          MyFolio
+        </p>
+        <p class="mt-3 max-w-sm text-sm leading-6 text-slate-400">Сервіс для презентації професійних навичок, проєктів і досягнень. Портфоліо, яке говорить за вас.</p>
+      </div>
+      <div>
+        <h2 class="text-sm font-semibold text-white">Розділи</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+            <li><a class="hover:text-white" href="index.html">Головна</a></li>
+            <li><a class="hover:text-white" href="about.html">Про сервіс</a></li>
+            <li><a class="hover:text-white" href="contact.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-sm font-semibold text-white">Підтримка</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a class="hover:text-white" href="mailto:support@myfolio.example">support@myfolio.example</a></li>
+          <li><a class="hover:text-white" href="about.html#faq">Часті запитання</a></li>
+          <li><a class="hover:text-white" href="about.html#privacy">Політика конфіденційності</a></li>
+        </ul>
+      </div>
+      <section aria-labelledby="subscribe-title">
+        <h2 id="subscribe-title" class="text-sm font-semibold text-white">Поради для сильного портфоліо</h2>
+        <p class="mt-2 text-sm text-slate-400">Раз на тиждень — короткий лист із прикладами та чек-листами.</p>
+        <form id="subscribe-form" class="mt-3" novalidate>
+          <label class="sr-only" for="subscribe-email">E-mail для підписки</label>
+          <div class="flex gap-2">
+            <input class="field-input field-input--dark min-w-0 flex-1" id="subscribe-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" maxlength="120" required aria-describedby="subscribe-email-error">
+            <button type="submit" class="btn-primary shrink-0">Підписатися</button>
+          </div>
+          <p id="subscribe-email-error" class="field-error" hidden></p>
+          <label class="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-400">
+            <input id="subscribe-consent" name="consent" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded accent-brand-500" required aria-describedby="subscribe-consent-error">
+            <span>Погоджуюся з <a class="underline hover:text-white" href="about.html#privacy">політикою конфіденційності</a></span>
+          </label>
+          <p id="subscribe-consent-error" class="field-error" hidden></p>
+          <p id="subscribe-done" class="mt-3 rounded-lg bg-emerald-500/10 px-3 py-2 text-sm font-medium text-emerald-300" role="status" hidden></p>
+        </form>
+      </section>
+    </div>
+    <div class="border-t border-slate-800">
+      <div class="container-page flex flex-wrap items-center justify-between gap-2 py-5 text-xs text-slate-400">
+        <p>© <span data-year>2026</span> MyFolio. Усі права захищено.</p>
+        <p>Зроблено в Україні 💙💛</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/core/portfolio-core.js" defer></script>
+  <script src="js/core/form-validation.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/pages/about.js" defer></script>
+</body>
+</html>

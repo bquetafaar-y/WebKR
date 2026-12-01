@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор портфоліо — MyFolio</title>
+  <meta name="description" content="Інтерактивний конструктор портфоліо: оберіть шаблон і палітру, додайте навички, проєкти та досягнення, перегляньте результат і завантажте HTML.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="canonical" href="https://myfolio-portfolio.vercel.app/builder.html">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:site_name" content="MyFolio">
+  <meta property="og:title" content="Конструктор портфоліо — MyFolio">
+  <meta property="og:description" content="Інтерактивний конструктор портфоліо: оберіть шаблон і палітру, додайте навички, проєкти та досягнення, перегляньте результат і завантажте HTML.">
+  <meta property="og:url" content="https://myfolio-portfolio.vercel.app/builder.html">
+  <meta property="og:image" content="https://myfolio-portfolio.vercel.app/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MyFolio — конструктор портфоліо">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Конструктор портфоліо — MyFolio">
+  <meta name="twitter:description" content="Інтерактивний конструктор портфоліо: оберіть шаблон і палітру, додайте навички, проєкти та досягнення, перегляньте результат і завантажте HTML.">
+  <meta name="twitter:image" content="https://myfolio-portfolio.vercel.app/assets/images/og-image.png">
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body class="flex min-h-screen flex-col" data-page="builder">
+  <a class="skip-link" href="#main">Перейти до основного вмісту</a>
+
+  <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+    <div class="container-page flex h-16 items-center justify-between gap-4">
+      <a class="flex shrink-0 items-center gap-2.5 rounded-lg" href="index.html" aria-label="MyFolio — на головну">
+        <img src="assets/icons/logo.svg" width="36" height="36" alt="">
+        <span class="flex flex-col leading-none">
+          <span class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">MyFolio</span>
+          <span class="hidden text-[11px] font-medium text-slate-500 dark:text-slate-400 sm:block">твій цифровий профіль</span>
+        </span>
+      </a>
+      <nav class="hidden md:block" aria-label="Головна навігація">
+        <ul class="flex items-center gap-1">
+          <li><a class="nav-link" data-nav="home" href="index.html">Головна</a></li>
+          <li><a class="nav-link" data-nav="about" href="about.html">Про сервіс</a></li>
+          <li><a class="nav-link" data-nav="contact" href="contact.html">Контакти</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-1">
+        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="false" aria-label="Перемкнути тему">
+          <svg class="h-5 w-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+          <svg class="hidden h-5 w-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path></svg>
+        </button>
+        <a class="btn-primary ml-1 hidden lg:inline-flex" href="builder.html">Створити портфоліо</a>
+        <button type="button" class="icon-btn md:hidden" data-menu-button aria-expanded="false" aria-controls="mobile-menu">
+          <span class="sr-only">Відкрити меню</span>
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="hidden border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-950 md:hidden" aria-label="Мобільна навігація">
+      <ul class="flex flex-col gap-1">
+        <li><a class="nav-link block" data-nav="home" href="index.html">Головна</a></li>
+        <li><a class="nav-link block" data-nav="about" href="about.html">Про сервіс</a></li>
+        <li><a class="nav-link block" data-nav="contact" href="contact.html">Контакти</a></li>
+        <li class="pt-2"><a class="btn-primary w-full" href="builder.html">Створити портфоліо</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="flex-1">
+    <div class="container-page py-8 lg:py-10">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">Конструктор</p>
+          <h1 class="mt-1 text-3xl font-extrabold tracking-tight md:text-4xl">Створіть своє портфоліо</h1>
+          <p class="muted mt-2 max-w-2xl">Заповнюйте вкладки форми — попередній перегляд оновлюється автоматично, а чернетка зберігається після кожної зміни.</p>
+        </div>
+        <p id="save-status" class="save-status" role="status" aria-live="polite">Чернетку ще не збережено</p>
+      </div>
+
+      <div class="card mt-6 flex flex-wrap items-end gap-3 p-4">
+        <div class="min-w-0 flex-1 sm:min-w-64">
+          <label class="field-label" for="example-select">Почати з прикладу</label>
+          <select class="field-input" id="example-select">
+            <option value="">Завантаження прикладів…</option>
+          </select>
+        </div>
+        <button type="button" id="apply-example" class="btn-secondary">Застосувати приклад</button>
+        <button type="button" id="reset-builder" class="btn-danger">Почати з нуля</button>
+      </div>
+
+      <p id="builder-alert" class="mt-4 rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-red-800 dark:border-red-800 dark:bg-red-950/50 dark:text-red-200" role="alert" hidden></p>
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)]">
+        <form id="builder-form" class="card min-w-0 p-4 sm:p-6" novalidate aria-label="Налаштування портфоліо">
+          <div class="-mx-1 flex gap-1 overflow-x-auto rounded-xl bg-slate-100 p-1 dark:bg-slate-950" role="tablist" aria-label="Розділи конструктора">
+            <button type="button" class="tab" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true">Профіль</button>
+            <button type="button" class="tab" role="tab" id="tab-look" aria-controls="panel-look" aria-selected="false" tabindex="-1">Вигляд</button>
+            <button type="button" class="tab" role="tab" id="tab-skills" aria-controls="panel-skills" aria-selected="false" tabindex="-1">Навички</button>
+            <button type="button" class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1">Проєкти</button>
+            <button type="button" class="tab" role="tab" id="tab-achievements" aria-controls="panel-achievements" aria-selected="false" tabindex="-1">Досягнення</button>
+          </div>
+
+          <div id="panel-profile" class="mt-6 space-y-4" role="tabpanel" aria-labelledby="tab-profile" tabindex="0">
+            <p class="muted text-xs">Поля, позначені <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span><span class="sr-only">зірочкою</span>, обов’язкові.</p>
+            <div class="flex items-center gap-4">
+              <div id="photo-preview" class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-100 text-2xl font-bold text-brand-700 dark:bg-brand-950 dark:text-brand-200" aria-hidden="true">?</div>
+              <div class="min-w-0">
+                <p class="field-label mb-1">Фото профілю</p>
+                <div class="flex flex-wrap gap-2">
+                  <label class="btn-secondary btn-small cursor-pointer" for="f-photo">Завантажити фото</label>
+                  <button type="button" id="remove-photo" class="btn-danger btn-small" hidden>Видалити</button>
+                </div>
+                <input id="f-photo" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" aria-describedby="f-photo-hint f-photo-error">
+                <p id="f-photo-hint" class="field-hint">JPG, PNG або WebP до 3 МБ. Без фото покажемо ініціали.</p>
+                <p id="f-photo-error" class="field-error" hidden></p>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="f-name">Ім’я та прізвище <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span></label>
+              <input class="field-input" id="f-name" name="profile.name" type="text" placeholder="Олена Коваль" autocomplete="name" maxlength="60" required aria-required="true" aria-describedby="f-name-error">
+              <p id="f-name-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label class="field-label" for="f-role">Посада або спеціалізація</label>
+              <input class="field-input" id="f-role" name="profile.role" type="text" placeholder="Frontend-розробниця" autocomplete="organization-title" maxlength="80" aria-describedby="f-role-error">
+              <p id="f-role-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label class="field-label" for="f-location">Місто</label>
+              <input class="field-input" id="f-location" name="profile.location" type="text" placeholder="Львів, Україна" autocomplete="address-level2" maxlength="60" aria-describedby="f-location-error">
+              <p id="f-location-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label class="field-label" for="f-bio">Про мене</label>
+              <textarea class="field-input min-h-32" id="f-bio" name="profile.bio" rows="5" maxlength="600" aria-describedby="f-bio-hint f-bio-error"></textarea>
+              <p id="f-bio-hint" class="field-hint"><span data-counter="f-bio">0</span> / 600 символів. Мінімум 30, рекомендовано від 80.</p>
+              <p id="f-bio-error" class="field-error" hidden></p>
+            </div>
+            <fieldset class="space-y-4 rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+              <legend class="px-1 text-sm font-semibold">Контакти та посилання</legend>
+            <div>
+              <label class="field-label" for="f-email">E-mail</label>
+              <input class="field-input" id="f-email" name="profile.email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="f-email-error">
+              <p id="f-email-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label class="field-label" for="f-phone">Телефон</label>
+              <input class="field-input" id="f-phone" name="profile.phone" type="tel" placeholder="+380XXXXXXXXX" autocomplete="tel" inputmode="tel" maxlength="13" aria-describedby="f-phone-hint f-phone-error">
+              <p id="f-phone-hint" class="field-hint">Формат: +380 та 9 цифр, без пробілів і дужок.</p>
+              <p id="f-phone-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label class="field-label" for="f-telegram">Telegram</label>
+              <input class="field-input" id="f-telegram" name="profile.telegram" type="text" placeholder="@username" autocomplete="off" maxlength="33" aria-describedby="f-telegram-error">
+              <p id="f-telegram-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label class="field-label" for="f-github">GitHub</label>
+              <input class="field-input" id="f-github" name="profile.github" type="url" placeholder="https://github.com/username" autocomplete="off" inputmode="url" maxlength="300" aria-describedby="f-github-error">
+              <p id="f-github-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label class="field-label" for="f-linkedin">LinkedIn</label>
+              <input class="field-input" id="f-linkedin" name="profile.linkedin" type="url" placeholder="https://www.linkedin.com/in/username" autocomplete="off" inputmode="url" maxlength="300" aria-describedby="f-linkedin-error">
+              <p id="f-linkedin-error" class="field-error" hidden></p>
+            </div>
+            <div>
+              <label class="field-label" for="f-website">Особистий сайт або Behance</label>
+              <input class="field-input" id="f-website" name="profile.website" type="url" placeholder="https://example.com" autocomplete="url" inputmode="url" maxlength="300" aria-describedby="f-website-error">
+              <p id="f-website-error" class="field-error" hidden></p>
+            </div>
+            </fieldset>
+          </div>
+
+          <div id="panel-look" class="mt-6 space-y-6" role="tabpanel" aria-labelledby="tab-look" tabindex="0" hidden>
+            <fieldset>
+              <legend class="field-label">Шаблон</legend>
+              <div id="template-options" class="grid grid-cols-2 gap-2"></div>
+            </fieldset>
+            <fieldset>
+              <legend class="field-label">Кольорова палітра</legend>
+              <div id="palette-options" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3"></div>
+            </fieldset>
+            <fieldset class="rounded-xl border border-slate-200 p-4 dark:border-slate-700">
+              <legend class="px-1 text-sm font-medium">Власний основний колір</legend>
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="inline-flex items-center gap-2 text-sm">
+                  <input id="f-custom-enabled" type="checkbox" class="h-5 w-5 rounded accent-brand-600">
+                  Використати власний колір
+                </label>
+                <label class="sr-only" for="f-custom-color">Основний колір</label>
+                <input id="f-custom-color" type="color" value="#4f46e5" class="h-11 w-16 cursor-pointer rounded-lg border border-slate-300 bg-white p-1 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900" disabled aria-describedby="contrast-status">
+              </div>
+              <p id="contrast-status" class="mt-2 text-sm" aria-live="polite"></p>
+            </fieldset>
+            <div>
+              <label class="field-label" for="f-font">Шрифт</label>
+              <select class="field-input" id="f-font" name="font"></select>
+            </div>
+            <fieldset>
+              <legend class="field-label">Розділи портфоліо</legend>
+              <p class="field-hint -mt-1 mb-2">Вимкнений розділ не з’явиться в перегляді та експорті.</p>
+              <div id="section-toggles" class="grid gap-2 sm:grid-cols-2"></div>
+            </fieldset>
+          </div>
+
+          <div id="panel-skills" class="mt-6 space-y-4" role="tabpanel" aria-labelledby="tab-skills" tabindex="0" hidden>
+            <div class="grid grid-cols-[1fr_auto] gap-2 sm:grid-cols-[1fr_8rem_auto]">
+              <div class="col-span-2 sm:col-span-1">
+                <label class="field-label" for="f-skill-name">Нова навичка</label>
+                <input class="field-input" id="f-skill-name" type="text" maxlength="30" placeholder="Напр., JavaScript" aria-describedby="f-skill-name-error">
+              </div>
+              <div>
+                <label class="field-label" for="f-skill-level">Рівень</label>
+                <select class="field-input" id="f-skill-level">
+                  <option value="1">1 — базовий</option>
+                  <option value="2">2</option>
+                  <option value="3" selected>3 — впевнений</option>
+                  <option value="4">4</option>
+                  <option value="5">5 — експерт</option>
+                </select>
+              </div>
+              <button type="button" id="add-skill" class="btn-primary self-end">Додати</button>
+            </div>
+            <p id="f-skill-name-error" class="field-error" hidden></p>
+            <p class="muted text-sm"><span id="skills-count">0</span> з 15 навичок</p>
+            <ul id="skills-list" class="space-y-2"></ul>
+          </div>
+
+          <div id="panel-projects" class="mt-6 space-y-4" role="tabpanel" aria-labelledby="tab-projects" tabindex="0" hidden>
+            <div class="flex items-center justify-between gap-3">
+              <p class="muted text-sm"><span id="projects-count">0</span> з 8 проєктів</p>
+              <button type="button" id="add-project" class="btn-primary btn-small">+ Додати проєкт</button>
+            </div>
+            <div id="projects-list" class="space-y-4"></div>
+          </div>
+
+          <div id="panel-achievements" class="mt-6 space-y-4" role="tabpanel" aria-labelledby="tab-achievements" tabindex="0" hidden>
+            <div class="flex items-center justify-between gap-3">
+              <p class="muted text-sm"><span id="achievements-count">0</span> з 10 досягнень</p>
+              <button type="button" id="add-achievement" class="btn-primary btn-small">+ Додати досягнення</button>
+            </div>
+            <div id="achievements-list" class="space-y-4"></div>
+          </div>
+        </form>
+
+        <section class="min-w-0 lg:sticky lg:top-20 lg:self-start" aria-labelledby="preview-title">
+          <div class="card p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 id="preview-title" class="text-lg font-semibold">Попередній перегляд</h2>
+              <div class="flex rounded-xl bg-slate-100 p-1 dark:bg-slate-950" role="radiogroup" aria-label="Розмір екрана">
+                <label class="cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-600 has-[:checked]:bg-white has-[:checked]:text-brand-700 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 dark:text-slate-400 dark:has-[:checked]:bg-slate-800 dark:has-[:checked]:text-white"><input class="sr-only" type="radio" name="device" value="desktop" checked>Комп’ютер</label>
+                <label class="cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-600 has-[:checked]:bg-white has-[:checked]:text-brand-700 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 dark:text-slate-400 dark:has-[:checked]:bg-slate-800 dark:has-[:checked]:text-white"><input class="sr-only" type="radio" name="device" value="tablet">Планшет</label>
+                <label class="cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-600 has-[:checked]:bg-white has-[:checked]:text-brand-700 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500 dark:text-slate-400 dark:has-[:checked]:bg-slate-800 dark:has-[:checked]:text-white"><input class="sr-only" type="radio" name="device" value="mobile">Телефон</label>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="flex items-center justify-between text-sm">
+                <span id="completeness-label" class="font-medium">Заповненість профілю</span>
+                <span id="completeness-value" class="font-bold text-brand-700 dark:text-brand-300">0%</span>
+              </div>
+              <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800" role="progressbar" aria-labelledby="completeness-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="completeness-bar">
+                <div class="h-full w-0 rounded-full bg-gradient-to-r from-brand-500 to-emerald-500 transition-all duration-500" id="completeness-fill"></div>
+              </div>
+              <details class="mt-2 text-sm">
+                <summary class="cursor-pointer font-medium text-brand-700 dark:text-brand-300">Що покращити</summary>
+                <ul id="completeness-hints" class="muted mt-2 list-disc space-y-1 pl-5"></ul>
+              </details>
+            </div>
+
+            <div id="preview-stage" class="preview-stage mt-4">
+              <iframe id="preview-frame" title="Попередній перегляд портфоліо" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-modals" width="1200" height="800"></iframe>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button type="button" id="download-html" class="btn-primary">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"></path></svg>
+                Завантажити HTML
+              </button>
+              <button type="button" id="open-fullscreen" class="btn-secondary">На весь екран</button>
+              <button type="button" id="print-preview" class="btn-secondary">Друк / PDF</button>
+              <button type="button" id="export-json" class="btn-secondary">Експорт JSON</button>
+              <button type="button" id="import-json" class="btn-secondary">Імпорт JSON</button>
+              <input type="file" id="import-file" accept="application/json,.json" class="sr-only" tabindex="-1" aria-hidden="true">
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <dialog id="confirm-dialog" class="modal" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <form method="dialog" class="p-6">
+        <h2 id="confirm-title" class="text-lg font-semibold">Підтвердіть дію</h2>
+        <p id="confirm-text" class="muted mt-2 text-sm leading-6"></p>
+        <div class="mt-6 flex justify-end gap-2">
+          <button type="submit" class="btn-secondary" value="cancel">Скасувати</button>
+          <button type="submit" class="btn-primary" value="confirm" id="confirm-ok">Підтвердити</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="mt-auto bg-slate-900 text-slate-300 dark:border-t dark:border-slate-800 dark:bg-black">
+    <div class="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_0.8fr_1.4fr]">
+      <div>
+        <p class="flex items-center gap-2.5 text-xl font-extrabold text-white">
+          <img src="assets/icons/logo.svg" width="32" height="32" alt="">
+          MyFolio
+        </p>
+        <p class="mt-3 max-w-sm text-sm leading-6 text-slate-400">Сервіс для презентації професійних навичок, проєктів і досягнень. Портфоліо, яке говорить за вас.</p>
+      </div>
+      <div>
+        <h2 class="text-sm font-semibold text-white">Розділи</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+            <li><a class="hover:text-white" href="index.html">Головна</a></li>
+            <li><a class="hover:text-white" href="about.html">Про сервіс</a></li>
+            <li><a class="hover:text-white" href="contact.html">Контакти</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-sm font-semibold text-white">Підтримка</h2>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a class="hover:text-white" href="mailto:support@myfolio.example">support@myfolio.example</a></li>
+          <li><a class="hover:text-white" href="about.html#faq">Часті запитання</a></li>
+          <li><a class="hover:text-white" href="about.html#privacy">Політика конфіденційності</a></li>
+        </ul>
+      </div>
+      <section aria-labelledby="subscribe-title">
+        <h2 id="subscribe-title" class="text-sm font-semibold text-white">Поради для сильного портфоліо</h2>
+        <p class="mt-2 text-sm text-slate-400">Раз на тиждень — короткий лист із прикладами та чек-листами.</p>
+        <form id="subscribe-form" class="mt-3" novalidate>
+          <label class="sr-only" for="subscribe-email">E-mail для підписки</label>
+          <div class="flex gap-2">
+            <input class="field-input field-input--dark min-w-0 flex-1" id="subscribe-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" maxlength="120" required aria-describedby="subscribe-email-error">
+            <button type="submit" class="btn-primary shrink-0">Підписатися</button>
+          </div>
+          <p id="subscribe-email-error" class="field-error" hidden></p>
+          <label class="mt-3 flex items-start gap-2 text-xs leading-5 text-slate-400">
+            <input id="subscribe-consent" name="consent" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 rounded accent-brand-500" required aria-describedby="subscribe-consent-error">
+            <span>Погоджуюся з <a class="underline hover:text-white" href="about.html#privacy">політикою конфіденційності</a></span>
+          </label>
+          <p id="subscribe-consent-error" class="field-error" hidden></p>
+          <p id="subscribe-done" class="mt-3 rounded-lg bg-emerald-500/10 px-3 py-2 text-sm font-medium text-emerald-300" role="status" hidden></p>
+        </form>
+      </section>
+    </div>
+    <div class="border-t border-slate-800">
+      <div class="container-page flex flex-wrap items-center justify-between gap-2 py-5 text-xs text-slate-400">
+        <p>© <span data-year>2026</span> MyFolio. Усі права захищено.</p>
+        <p>Зроблено в Україні 💙💛</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/core/portfolio-core.js" defer></script>
+  <script src="js/core/form-validation.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/core/portfolio-styles.js" defer></script>
+  <script src="js/core/renderer.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/pages/builder.js" defer></script>
+</body>
+</html>

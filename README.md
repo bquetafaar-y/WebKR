@@ -93,7 +93,9 @@ npm run validate:html  # html-validate
 ## Деплой (CI/CD)
 
 `.github/workflows/deploy.yml` при кожному push у `main` збирає CSS, перевіряє актуальність `data.js`, запускає тести, валідує HTML і JSON, після чого публікує сайт на Vercel.
-Потрібні секрети: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. Після першого деплою замініть `https://myfolio-portfolio.vercel.app` у мета-тегах на фактичний субдомен.
+Потрібні секрети: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
+
+**Опублікований сайт:** https://myfolio-liard.vercel.app
 
 ## Обмеження прототипу (для захисту)
 
